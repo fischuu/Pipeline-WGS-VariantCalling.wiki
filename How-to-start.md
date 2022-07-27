@@ -40,3 +40,16 @@ The trimming module for the raw data can be initialised with that command
 ```
 bash run_WGS-Pipeline.sh trimming -np
 ```
+The trimming parameters can be adjusted in the configuration file under `params` and `trimmomatic`:
+
+Here, the default values are:
+
+```
+threads: 20
+illuminaclip: "/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:3:1:true"
+leading: 20 
+trailing: 20  
+slidingwindow: "3:15"  
+avgqual: 20
+minlen: 35 
+```
