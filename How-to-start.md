@@ -53,3 +53,15 @@ slidingwindow: "3:15"
 avgqual: 20
 minlen: 35 
 ```
+
+Here, the module takes the raw reads as they are provided in the sample sheet file and creates then the following output:
+
+```
+R1="%s/FASTQ/TRIMMED/{rawsamples}_R1.fastq.gz" % (config["project-folder"]),
+R1S="%s/FASTQ/TRIMMED/{rawsamples}_R1-singleton.fastq.gz" % (config["project-folder"]),
+R2="%s/FASTQ/TRIMMED/{rawsamples}_R2.fastq.gz" % (config["project-folder"]),
+R2S="%s/FASTQ/TRIMMED/{rawsamples}_R2-singleton.fastq.gz" % (config["project-folder"]),
+S="%s/FASTQ/TRIMMED/{rawsamples}.summary" % (config["project-folder"])
+```
+
+Here, `R1` is the trimmed read 1 and `R2` the corresponding paired-end read. The files with ending `S` (`R1S` and `R2S`) are the corresponding singletons, meaning the reads that do not have a proper pair anymore after trimming. And finally, the file labeled `S` contains the summary file from trimmomatic.
