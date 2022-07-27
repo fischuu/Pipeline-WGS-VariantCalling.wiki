@@ -40,7 +40,7 @@ The fai is created for the reference genome
 The trimming module for the raw data can be initialised with that command
 
 ```
-bash run_WGS-Pipeline.sh trimming -np
+bash run_WGS-Pipeline.sh trimming
 ```
 The trimming parameters can be adjusted in the configuration file under `params` and `trimmomatic`:
 
@@ -67,3 +67,12 @@ S="%s/FASTQ/TRIMMED/{rawsamples}.summary" % (config["project-folder"])
 ```
 
 Here, `R1` is the trimmed read 1 and `R2` the corresponding paired-end read. The files with ending `S` (`R1S` and `R2S`) are the corresponding singletons, meaning the reads that do not have a proper pair anymore after trimming. And finally, the file labeled `S` contains the summary file from trimmomatic.
+
+## Quality checks
+The quality check module can be executed via
+
+```
+bash run_WGS-Pipeline.sh qc
+```
+
+Here, it will run FastQC for all read files (including the trimmed ones, so the qc-module will also trigger the trimming module) as well as MultiQC.
