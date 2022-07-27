@@ -11,6 +11,8 @@ In the current configuration, the pipeline is only able to run on systems that s
 # Preparations
 Once the pipeline is cloned to the local system, there are a few configuration files that need to be prepared. The repository contains default/standard files that need to be adjusted for the concrete user case. Further, a sample sheet file needs to be created.
 
+Further, the pipeline currently only works for paired-end data. The support for single-end data will be added 'upon personal demand'...
+
 # Pipeline targets
 Like every Snakamake pipeline, the default target rule is such that all modules of the pipeline will be executed. However, if needed, also the individual modules can be executed, as described in the following. 
 
