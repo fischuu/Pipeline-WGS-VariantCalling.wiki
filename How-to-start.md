@@ -76,3 +76,24 @@ bash run_WGS-Pipeline.sh qc
 ```
 
 Here, it will run FastQC for all read files (including the trimmed ones, so the qc-module will also trigger the trimming module) as well as MultiQC.
+
+## Alignment
+Here, all the lane-wise files will be aligned and then merged. THe command is
+
+```
+bash run_WGS-Pipeline.sh qc
+```
+
+In detail, the follwoing steps will be processed
+
+1. Align the data (bwa).
+ Here, the different lanes are aligned to the reference genome
+
+2. Sort and index the alignments (samtools).
+The lane-wise alignments are sorted and indexed
+
+3. Mark the duplicates in the BAM files
+Duplicates are marked in the BAM files
+
+4. Merge the lane-wise BAM-files into sample-wise BAMs
+These are then the final BAM files that are used for variant calling.
