@@ -5,3 +5,38 @@ The easiest way to download the pipeline is to clone the GitHub repository like 
 ADD CLONE COMMAND
 ```
 
+# Requirements
+In the current configuration, the pipeline is only able to run on systems that support singularity. Other systems (inlcuding locally installed tools) are under development. 
+
+# Preparations
+Once the pipeline is cloned to the local system, there are a few configuration files that need to be prepared. The repository contains default/standard files that need to be adjusted for the concrete user case. Further, a sample sheet file needs to be created.
+
+# Pipeline targets
+Like every Snakamake pipeline, the default target rule is such that all modules of the pipeline will be executed. However, if needed, also the individual modules can be executed, as described in the following. 
+
+## Preparations
+To run the *preparations* module, just add the corresponding keyword to the pipeline command:
+
+```
+ bash run_WGS-Pipeline.sh preparations -np
+```
+In that case, a couple of rules are execute:
+
+1. Download of existing variants
+In case an url to a vcf with known variants is provided in the configuration file, this file is downloaded and registered to the pipeline
+
+2. Download the reference genome
+In case an url to a reference genome is provided in the configuration file, this file is downloaded and registered to the pipeline
+
+3. Create the bwa index for the reference genome
+The bwa inded for the reference genome is created
+
+4. Create the fasta index for the reference genome
+The fai is created for the reference genome
+
+## Trimming
+The trimming module for the raw data can be initialised with that command
+
+```
+bash run_WGS-Pipeline.sh trimming -np
+```
