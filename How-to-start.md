@@ -11,6 +11,20 @@ In the current configuration, the pipeline is only able to run on systems that s
 # Preparations
 Once the pipeline is cloned to the local system, there are a few configuration files that need to be prepared. The repository contains default/standard files that need to be adjusted for the concrete user case. Further, a sample sheet file needs to be created.
 
+## Sample sheet
+Creating the sample sheet could be laborious, considering you have lots of files. If file names are systematically given (e.g. like this: `sampleName_S12_L001_R1_001.fastq.gz`), you could create a samplesheet like this:
+
+```
+ls | cut -d'_' -f1-3 | uniq > rawsample
+cat rawsample | cut -d'_' -f1-2 > sample_name
+cat rawsample | cut -d'_' -f3 | > lane
+sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
+sed -e 's/$/_R2_001.fastq.gz/' rawsample > read2
+paste -d'\t' rawsample sample_name lane read1 read2 > samplesheet.tsv
+sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\n/' samplesheet.tsv
+rm rawsample sample_name lane read1 read2
+```
+
 Further, the pipeline currently only works for paired-end data. The support for single-end data will be added 'upon personal demand'...
 
 # Pipeline targets
@@ -102,7 +116,7 @@ These are then the final BAM files that are used for variant calling.
 THe module to call variants consists also out of several rules. First, the module is started like this:
 
 ```
-bash run_WGS-Pipeline.sh variantcalling
+bash run_WGS-Pipeline.sh variant_calling
 ```
 
 and it triggers a few steps:
@@ -113,3 +127,11 @@ and it triggers a few steps:
 4. Determine callable loci (GATK)
 5. Calculate Depth of Coverage (GATK)
 6. Combine gvcfs (GATK)
+
+## Prepare the output
+
+To prepare the output, you can run the module
+
+````
+bash run_WGS-Pipeline.sh prepare_output
+```
