@@ -97,3 +97,19 @@ Duplicates are marked in the BAM files
 
 4. Merge the lane-wise BAM-files into sample-wise BAMs
 These are then the final BAM files that are used for variant calling.
+
+## Variant calling
+THe module to call variants consists also out of several rules. First, the module is started like this:
+
+```
+bash run_WGS-Pipeline.sh variantcalling
+```
+
+and it triggers a few steps:
+
+1. Perform the base recalibration (PICARD)
+2. Analyzeis of the covariates (PICARD)
+3. Running the haplotype caller (GATK)
+4. Determine callable loci (GATK)
+5. Calculate Depth of Coverage (GATK)
+6. Combine gvcfs (GATK)
