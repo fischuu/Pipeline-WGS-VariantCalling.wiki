@@ -127,6 +127,9 @@ and it triggers a few steps:
 4. Determine callable loci (GATK)
 5. Calculate Depth of Coverage (GATK)
 6. Combine gvcfs (GATK)
+7. Apply GenotypeGVCFs (GATK)
+8. Train Variant Recalibrator
+9. ApplyVQSR, filtering step
 
 ## Prepare the output
 
