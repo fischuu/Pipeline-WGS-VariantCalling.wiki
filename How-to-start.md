@@ -124,12 +124,11 @@ and it triggers a few steps:
 1. Perform the base recalibration (PICARD)
 2. Analyzeis of the covariates (PICARD)
 3. Running the haplotype caller (GATK)
-4. Determine callable loci (GATK)
-5. Calculate Depth of Coverage (GATK)
-6. Combine gvcfs (GATK)
-7. Apply GenotypeGVCFs (GATK)
-8. Train Variant Recalibrator
-9. ApplyVQSR, filtering step
+4. Calculate Depth of Coverage (GATK)
+5. Combine gvcfs (GATK)
+6. Apply GenotypeGVCFs (GATK)
+7. Train Variant Recalibrator
+8. ApplyVQSR, filtering step
 
 ## Prepare the output
 
